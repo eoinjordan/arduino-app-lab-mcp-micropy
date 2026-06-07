@@ -1,0 +1,49 @@
+{
+  "name": "eoinedge-arduino-app-lab-mcp-micropy",
+  "version": "0.1.0",
+  "description": "Arduino Lab for MicroPython MCP-compatible REST server using micropython.js — direct serial REPL control of MicroPython boards without mpremote",
+  "main": "server.js",
+  "type": "commonjs",
+  "license": "MIT",
+  "author": "Eoin Jordan",
+  "files": [
+    "server.js",
+    "scripts/",
+    "README.md",
+    "Dockerfile",
+    "docker-compose.yml",
+    ".env.example"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eoinjordan/arduino-app-lab-mcp-micropy.git"
+  },
+  "bin": {
+    "arduino-app-lab-mcp-micropy": "server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js",
+    "test": "node --test",
+    "docker:build": "docker build -t eoinedge/arduino-app-lab-mcp-micropy:latest .",
+    "docker:run": "docker run --rm --network host --name arduino-app-lab-mcp-micropy -e PORT=3096 --device /dev/ttyACM0 eoinedge/arduino-app-lab-mcp-micropy:latest"
+  },
+  "keywords": [
+    "arduino",
+    "micropython",
+    "serialport",
+    "mcp",
+    "repl",
+    "iot",
+    "edge-ai"
+  ],
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^4.21.2",
+    "micropython.js": "file:vendor/micropython.js",
+    "serialport": "^12.0.0"
+  }
+}

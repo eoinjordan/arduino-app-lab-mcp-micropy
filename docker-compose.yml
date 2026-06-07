@@ -1,0 +1,16 @@
+services:
+  arduino-app-lab-mcp-micropy:
+    build: .
+    image: eoinedge/arduino-app-lab-mcp-micropy:latest
+    container_name: arduino-app-lab-mcp-micropy
+    network_mode: host
+    environment:
+      - PORT=3096
+      - APPLAB_DEVICE=auto
+      - APPLAB_WORKSPACE=/workspace
+      - APPLAB_RUN_TIMEOUT_MS=30000
+    devices:
+      - "/dev/ttyACM0:/dev/ttyACM0"
+    volumes:
+      - ./workspace:/workspace
+    restart: unless-stopped

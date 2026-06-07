@@ -1,0 +1,14 @@
+{
+  "name": "micropython.js",
+  "version": "1.5.2",
+  "description": "A JavaScript port of Pyboard.py",
+  "main": "micropython.js",
+  "bin": "./cli.js",
+  "licence": "MIT",
+  "dependencies": {
+    "serialport": "^10.4.0"
+  },
+  "engine": {
+    "node": "18"
+  }
+}
